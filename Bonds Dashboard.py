@@ -3,6 +3,8 @@ import polars as pl
 import streamlit as st
 import scipy
 import altair as alt
+import yfinance as yf
+from scipy.interpolate import CubicSpline
 
 
 
@@ -533,7 +535,7 @@ col3, col4, col5 = col2.columns(3)
 
 col3.metric("Macaulay Duration", f"{macaulay_dur:.2f}", border=True)
 col4.metric("Modified Duration", f"{mod_dur:.2f}", border=True)
-col5.metric("DV01", f"{DV01:.2f}", border=True)
+col5.metric("DV01", f"£{DV01:.2f}", border=True)
 
 
 ##########################################
@@ -608,8 +610,18 @@ col2.metric("DV01 of Hedgning Bond", f"£{h_DV01:.2f}", border=True)
 col2.metric("Hedging Index", f"{hedge_I:.2f}", border=True)
 
 
-import yfinance as yf
-from scipy.interpolate import CubicSpline
+
+
+
+
+
+
+##########################################################################################
+##########################################################################################
+#### Create section importing and constructing the real risk free interest rate curve ####
+##########################################################################################
+##########################################################################################
+
 
 tickers = {
     "0.25Y": "^IRX",
